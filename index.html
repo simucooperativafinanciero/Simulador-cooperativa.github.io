@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Crédito - COOPERATIVA IMPULSO FINANCIERO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <div class="logo-text">
+                        <span class="coop-name">COOPERATIVA IMPULSO FINANCIERO</span>
+                        <span class="coop-tagline">Impulsando tus proyectos de vida</span>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="#"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="#"><i class="fas fa-info-circle"></i> Nosotros</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contacto</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="page-title">
+                <h1>Simulador de <span class="highlight-green">Crédito</span></h1>
+                <p>Calcula las cuotas de tu préstamo de manera rápida y sencilla</p>
+                <div class="coop-badge">
+                    <i class="fas fa-shield-alt"></i> Simulador 100% Seguro
+                </div>
+            </div>
+            
+            <div class="dashboard">
+                <div class="card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Monto del Préstamo</h3>
+                    <p id="loan-amount">$0</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-percentage"></i>
+                    <h3>Tasa de Interés</h3>
+                    <p id="interest-rate">0%</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Plazo</h3>
+                    <p id="loan-term">0 meses</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Cuota Mensual</h3>
+                    <p id="monthly-payment">$0</p>
+                </div>
+            </div>
+            
+            <div class="simulator-container">
+                <div class="input-panel">
+                    <h2><i class="fas fa-calculator"></i> Datos del Préstamo</h2>
+                    
+                    <div class="input-group">
+                        <label for="valorPrestamo">Monto del Préstamo</label>
+                        <div class="input-container">
+                            <i class="fas fa-dollar-sign"></i>
+                            <input type="text" id="valorPrestamo" placeholder="Ej: 10,000,000">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="valorInteres">Tasa de Interés Anual (%)</label>
+                        <div class="input-container">
+                            <i class="fas fa-percent"></i>
+                            <input type="text" id="valorInteres" placeholder="Ej: 12">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="totalCuotas">Plazo (meses)</label>
+                        <div class="input-container">
+                            <i class="fas fa-calendar"></i>
+                            <input type="text" id="totalCuotas" placeholder="Ej: 36">
+                        </div>
+                    </div>
+                    
+                    <button onclick="calcularValores()" class="calculate-btn">
+                        <i class="fas fa-calculator"></i> Simular Crédito
+                    </button>
+                </div>
+                
+                <div class="results-panel">
+                    <h2><i class="fas fa-table"></i> Tabla de Amortización</h2>
+                    <p>Detalle de pagos mensuales y evolución de tu préstamo</p>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th># Cuota</th>
+                                    <th>Interés</th>
+                                    <th>Capital Amortizado</th>
+                                    <th>Capital Vivo</th>
+                                    <th>Póliza</th>
+                                    <th>Total Cuota</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaARellenar">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 30px;">
+                                        <i class="fas fa-info-circle" style="font-size: 2rem; color: #ccc; margin-bottom: 15px;"></i>
+                                        <p>Ingresa los datos de tu préstamo y haz clic en "Simular Crédito" para ver la tabla de amortización</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <div class="footer-text">
+                        <span class="footer-coop">COOPERATIVA IMPULSO FINANCIERO</span>
+                        <span class="footer-copy">&copy; 2025 Todos los derechos reservados</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-shield-alt"></i> Seguridad</a>
+                    <a href="#"><i class="fas fa-user-lock"></i> Privacidad</a>
+                    <a href="#"><i class="fas fa-headset"></i> Soporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
